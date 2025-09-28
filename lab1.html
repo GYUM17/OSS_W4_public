@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Page Title</title>
+    <style>
+        button {
+            background-color: blue;
+            color: white;
+            margin: auto;
+        }
+
+        .counter {
+            text-align: center;
+            background-color: yellow;
+            width: 80%;
+            height: 50px;
+            line-height: 50px;
+            font-size: 20px;
+            margin: auto;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top:5px;
+        }
+    </style>
+</head>
+
+<body>
+    <p class="counter" id="p">0</p>
+    <div class="btn-container">
+        <button id="start">시작</button>
+        <button id="stop">중지</button>
+    </div>
+</body>
+
+</html>
+
+
+<script>
+
+    const stt = document.getElementById("start");
+    const stp = document.getElementById("stop");
+    const p = document.getElementById("p");
+
+    let intervalId;
+
+    stt.addEventListener("click", function () {
+        intervalId = setInterval(function () {
+            p.innerText = parseInt(p.innerText) + 1;
+        }, 1000);
+    });
+
+    stp.addEventListener("click", function () {
+        clearInterval(intervalId);
+        p.innerText = 0;
+    });
+
+
+    /*1.5초후 wakeup 메세지창이 뜨기
+        const a = document.getElementById("test");
+        a.addEventListener("click", function(){
+            setTimeout(function(){
+                alert("wake up");
+            }, 1500);
+        });*/
+</script>
